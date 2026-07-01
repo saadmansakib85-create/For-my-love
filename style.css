@@ -1,0 +1,204 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ffd6e7,#ffe8f3,#fff5d9);
+}
+
+.screen{
+    display:none;
+    height:100vh;
+    width:100%;
+    padding:30px;
+    text-align:center;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    animation:fade .8s ease;
+}
+
+.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:2.8rem;
+    margin:15px 0;
+    color:#ff4d88;
+}
+
+h2{
+    color:#444;
+    margin-bottom:20px;
+}
+
+h3{
+    color:#666;
+    margin-top:30px;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.8;
+    color:#555;
+    max-width:700px;
+}
+
+button{
+    margin-top:35px;
+    padding:15px 34px;
+    border:none;
+    border-radius:40px;
+    background:#ff5d95;
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 10px 25px rgba(255,93,149,.3);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff3d7a;
+}
+
+.buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.letter{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    max-width:750px;
+    width:90%;
+    box-shadow:0 20px 50px rgba(0,0,0,.1);
+}
+
+#typing{
+    min-height:340px;
+    white-space:pre-wrap;
+    text-align:left;
+    font-size:1.15rem;
+}
+
+.big{
+    font-family:'Pacifico',cursive;
+    font-size:3.2rem;
+    animation:bounce 1.8s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* Floating hearts */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-30px;
+    color:#ff6b9d;
+    animation:float linear forwards;
+    opacity:.8;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0) scale(1);
+        opacity:.9;
+    }
+
+    to{
+        transform:translateY(-120vh) scale(1.6);
+        opacity:0;
+    }
+
+}
+
+/* Heart burst */
+
+.pop-heart{
+
+    position:absolute;
+
+    font-size:30px;
+
+    animation:pop 1.2s forwards;
+
+}
+
+@keyframes pop{
+
+    from{
+        opacity:1;
+        transform:scale(.3);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-220px) scale(2);
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:700px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    h2{
+        font-size:1.2rem;
+    }
+
+    .big{
+        font-size:2.3rem;
+    }
+
+    #typing{
+        min-height:390px;
+        font-size:1rem;
+    }
+
+    .letter{
+        padding:25px;
+    }
+
+}
